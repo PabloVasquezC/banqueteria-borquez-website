@@ -1,30 +1,28 @@
-
-
-import { Navbar } from "@/components/navbar"
-import { Hero } from "@/components/hero"
-import { EventCenters } from "@/components/event-centers"
-import { ServicesGrid } from "@/components/services-grid"
-import { NatureBanner } from "@/components/nature-banner"
-import { Testimonials } from "@/components/testimonials"
-import { ContactForm } from "@/components/contact-form"
-import { Footer } from "@/components/footer"
-import { N8nChat } from "@/components/N8n"
-import { HomeGalleryPreview } from "@/components/home-gallery-preview"
+import { CotizacionProvider } from "@/components/cotizacion-provider"
+import { Cotizador } from "@/components/cotizador"
+import { Encabezado } from "@/components/encabezado"
+import { Eventos } from "@/components/eventos"
+import { Galeria } from "@/components/galeria"
+import { Lugar } from "@/components/lugar"
+import { Pie } from "@/components/pie"
+import { Portada } from "@/components/portada"
+import { Servicios } from "@/components/servicios"
+import { Testimonios } from "@/components/testimonios"
 
 export default function Home() {
   return (
-    <main>
-      <Navbar />
-      <Hero />
-      <EventCenters />
-      <ServicesGrid />
-      <NatureBanner />
-      <HomeGalleryPreview />
-      <Testimonials />
-      <ContactForm />
-      <Footer />
-      <N8nChat />
-    </main>
+    <CotizacionProvider>
+      <Encabezado />
+      <main>
+        <Portada />
+        <Eventos />
+        <Servicios />
+        <Lugar />
+        <Galeria />
+        <Testimonios />
+        <Cotizador />
+      </main>
+      <Pie />
+    </CotizacionProvider>
   )
 }
-

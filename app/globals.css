@@ -39,68 +39,15 @@
   /* Deep rich gold for varying depth */
 }
 
-/* n8n Chat Widget Overrides */
-:root {
-  /* Core Colors */
-  --chat--color-primary: var(--primary) !important;
-  --chat--color-secondary: var(--secondary) !important;
-
-  /* Text Colors */
-  --chat--color-dark: var(--foreground) !important;
-  --chat--color-light: var(--background) !important;
-  /* Often used for text on dark backgrounds */
-
-  /* Layout Backgrounds */
-  --chat--body--background: var(--background) !important;
-  --chat--footer--background: var(--background) !important;
-  --chat--header--background: var(--card) !important;
-  --chat--header--color: var(--card-foreground) !important;
-
-  /* Toggle Button */
-  --chat--toggle--background: var(--primary) !important;
-  --chat--toggle--color: var(--primary-foreground) !important;
-  --chat--toggle--hover--background: var(--primary) !important;
-  /* Opacity handled by browser usually, or use accent */
-
-  /* Messages */
-  --chat--message--bot--background: var(--muted) !important;
-  --chat--message--bot--color: var(--foreground) !important;
-  --chat--message--user--background: var(--primary) !important;
-  --chat--message--user--color: var(--primary-foreground) !important;
-
-  /* Inputs */
-  --chat--input--background: var(--background) !important;
-  --chat--input--text-color: var(--foreground) !important;
-  --chat--input--placeholder--color: var(--muted-foreground) !important;
-
-  /* Window */
-  --chat--window--border: 1px solid var(--border) !important;
-}
-
-.n8n-chat-widget {
-  /* Re-declare key variables here to ensure specificity if needed */
-  --chat--color-primary: var(--primary) !important;
-  --chat--body--background: var(--background) !important;
-  --chat--header--background: var(--card) !important;
-  --chat--header--color: var(--card-foreground) !important;
-}
-
-/* Fallback/Specific Overrides for Elements that might resist variables */
-.n8n-chat-input,
-textarea.n8n-chat-input-field,
-input.n8n-chat-input-field {
-  color: var(--foreground) !important;
-  background-color: var(--background) !important;
-  border-color: var(--border) !important;
-}
-
-textarea.n8n-chat-input-field::placeholder {
-  color: var(--muted-foreground) !important;
-}
-
 @theme inline {
-  --font-sans: 'Inter', 'Inter Fallback', sans-serif;
-  --font-serif: 'Playfair Display', 'Playfair Display Fallback', serif;
+  --font-sans: var(--fuente-texto), sans-serif;
+  --font-serif: var(--fuente-titulo), serif;
+  --color-noche: #000000;
+  --color-cafe: #1c100a;
+  --color-oro: #dcae52;
+  --color-crema: #fbe6c4;
+  --color-arena: #d8cbb8;
+  --color-tinta: #2a1a10;
   --font-mono: 'Geist Mono', 'Geist Mono Fallback';
   --color-background: var(--background);
   --color-foreground: var(--foreground);
@@ -140,41 +87,123 @@ textarea.n8n-chat-input-field::placeholder {
     @apply border-border outline-ring/50;
   }
 
-  /* Metallic Gold Text Effect */
-  .text-gold-metallic {
-    background: linear-gradient(to bottom right,
-        var(--gold-light) 0%,
-        var(--gold) 50%,
-        var(--gold-dark) 100%);
-    -webkit-background-clip: text;
-    background-clip: text;
-    color: transparent;
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 5rem;
   }
 
   body {
-    @apply bg-background text-foreground;
+    @apply bg-noche text-arena;
+  }
+
+  h1,
+  h2,
+  h3 {
+    font-family: var(--font-serif);
+    font-weight: 500;
+    text-wrap: balance;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-oro);
+    outline-offset: 3px;
   }
 }
 
-/* Custom scrollbar for the gold theme */
-::-webkit-scrollbar {
-  width: 8px;
+@layer components {
+  .contenedor {
+    @apply mx-auto w-full max-w-7xl px-5 sm:px-8;
+  }
+
+  .seccion {
+    @apply py-20 lg:py-28;
+  }
+
+  .titulo {
+    @apply max-w-[20ch] text-4xl leading-[1.05] text-crema sm:text-5xl lg:text-6xl;
+  }
+
+  .boton {
+    @apply inline-flex min-h-11 cursor-pointer items-center justify-center rounded-full border border-oro px-7 py-3 text-lg font-bold transition-colors;
+  }
+
+  .boton-oro {
+    @apply bg-oro text-tinta hover:border-crema hover:bg-crema;
+  }
+
+  .boton-borde {
+    @apply text-crema hover:bg-oro/15;
+  }
+
+  .boton-icono {
+    @apply grid size-12 cursor-pointer place-items-center rounded-full border border-oro/60 text-crema hover:bg-oro/15;
+  }
+
+  .enlace {
+    @apply inline-block py-1 underline decoration-oro/50 underline-offset-4 hover:text-oro;
+  }
+
+  .paso {
+    @apply mb-5 font-serif text-2xl text-crema sm:text-3xl;
+  }
+
+  .opcion {
+    @apply flex min-h-11 cursor-pointer items-center rounded-full border border-oro/40 px-5 text-lg text-crema transition-colors hover:border-oro has-checked:border-oro has-checked:bg-oro has-checked:text-tinta;
+  }
+
+  .opcion:has(:focus-visible) {
+    outline: 2px solid var(--color-crema);
+    outline-offset: 3px;
+  }
+
+  .opcion input {
+    @apply sr-only;
+  }
+
+  .campo {
+    @apply block text-lg;
+  }
+
+  .campo :is(input, textarea) {
+    @apply mt-2 block min-h-12 w-full rounded-sm border border-oro/40 bg-cafe px-4 py-3 text-lg text-crema placeholder:text-arena/60 focus:border-oro;
+    color-scheme: dark;
+  }
+
+  .tarjeta {
+    @apply rounded-sm bg-crema p-7 text-tinta sm:p-9;
+  }
+
+  .visor {
+    @apply m-auto max-h-none max-w-none bg-transparent p-2;
+  }
+
+  .visor::backdrop {
+    background: rgb(0 0 0 / 0.92);
+  }
 }
 
-::-webkit-scrollbar-track {
-  background: oklch(0.1 0 0);
+/* Al abrir la página se encienden las luces del salón. */
+@keyframes encender {
+  0% { filter: brightness(0.12) saturate(0.5); }
+  18% { filter: brightness(0.45) saturate(0.8); }
+  26% { filter: brightness(0.25) saturate(0.6); }
+  100% { filter: brightness(1.35) saturate(1.05); }
 }
 
-::-webkit-scrollbar-thumb {
-  background: oklch(0.4 0.06 85);
-  border-radius: 4px;
+.encender {
+  filter: brightness(1.35) saturate(1.05);
+  animation: encender 2.4s ease-out;
 }
 
-::-webkit-scrollbar-thumb:hover {
-  background: oklch(0.55 0.08 85);
-}
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
 
-/* Smooth scroll */
-html {
-  scroll-behavior: smooth;
+  *,
+  ::before,
+  ::after {
+    animation: none !important;
+    transition: none !important;
+  }
 }
